@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+insightface
+onnxruntime
+opencv-python-headless
+psycopg2-binary
+kokoro-onnx
+soundfile
+Pillow
+PyJWT
+firebase-admin

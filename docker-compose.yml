@@ -1,0 +1,32 @@
+services:
+  api_ia:
+    build: ./api_src
+    container_name: tcc_api_ia
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./api_src:/app
+    environment:
+      - TZ=America/Sao_Paulo
+      - DATABASE_URL=postgresql://admin:senha_tcc123@db_postgres:5432/fechadura_db
+      - JWT_SECRET=troque_por_uma_chave_longa_e_secreta_tcc_2026
+    depends_on:
+      - db_postgres
+
+  db_postgres:
+    image: postgres:15-alpine
+    container_name: tcc_postgres
+    restart: unless-stopped
+    environment:
+      - TZ=America/Sao_Paulo
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=senha_tcc123
+      - POSTGRES_DB=fechadura_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
